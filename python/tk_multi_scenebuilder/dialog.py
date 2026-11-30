@@ -87,7 +87,10 @@ class AppDialog(QtGui.QWidget):
         self._settings_manager = settings.UserSettings(self._bundle)
         # Stored unpickled; QSettings may return booleans as strings.
         best_matching_step_only = self._settings_manager.retrieve(
-            self.BEST_MATCHING_STEP_ONLY, True, is_setting_pickled=False
+            self.BEST_MATCHING_STEP_ONLY,
+            True,
+            self._settings_manager.SCOPE_INSTANCE,
+            is_setting_pickled=False,
         ) in (True, "true")
 
         # finally, create the model used to retrieve the files, and connect it to the view using a custom delegate
@@ -248,7 +251,10 @@ class AppDialog(QtGui.QWidget):
         :param checked: True if the check box is checked, False otherwise
         """
         self._settings_manager.store(
-            self.BEST_MATCHING_STEP_ONLY, checked, pickle_setting=False
+            self.BEST_MATCHING_STEP_ONLY,
+            checked,
+            self._settings_manager.SCOPE_INSTANCE,
+            pickle_setting=False,
         )
         self._model.set_best_matching_step_only(checked)
         self._proxy_model.invalidate()
