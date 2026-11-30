@@ -11,8 +11,6 @@ The app has the following settings:
   :ref:`scenebuilder-presets`.
 - ``step_dependencies``: the upstream pipeline steps of each pipeline step. See
   :ref:`scenebuilder-step-dependencies`.
-- ``best_matching_step_only``: the default state of the **Best matching step
-  only** check box. See :ref:`scenebuilder-best-matching-step`.
 - ``actions_hook``: the hook called before and after a build. See
   :ref:`scenebuilder-actions-hook`.
 
@@ -150,9 +148,9 @@ The files of the other steps are hidden and unchecked, so they are not built.
 When the artist turns the check box off, they are shown again but stay
 unchecked, so it is up to the artist to check the ones to build.
 
-The ``best_matching_step_only`` setting controls the default state of the check
-box, ``True`` by default. The check box is disabled when the current step has no
-``step_dependencies`` entry.
+The check box is enabled by default, and its state is saved in the artist's user
+settings, so the dialog opens the way the artist last left it. The check box is
+disabled when the current step has no ``step_dependencies`` entry.
 
 .. note:: Only files that are not loaded yet are affected. Files that are
     already loaded, out of date or no longer expected are always shown. Files
