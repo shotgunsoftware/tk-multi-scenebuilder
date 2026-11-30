@@ -151,7 +151,14 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
 
             return super(FileModel.FileItem, self).data(role)
 
-    def __init__(self, parent, bg_task_manager, loader_app, breakdown_manager):
+    def __init__(
+        self,
+        parent,
+        bg_task_manager,
+        loader_app,
+        breakdown_manager,
+        best_matching_step_only=True,
+    ):
         """
         Class constructor.
 
@@ -160,6 +167,9 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
                                 work that needs undertaking
         :param loader_app:      Instance of the Loader application
         :param breakdown_manager:
+        :param best_matching_step_only: Whether to hide the published files that are
+                                not part of the best matching upstream step of their
+                                entity
         """
 
         QtGui.QStandardItemModel.__init__(self, parent)
@@ -171,9 +181,7 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
         self._bundle = sgtk.platform.current_bundle()
         self._loader_app = loader_app
         self._breakdown_manager = breakdown_manager
-        self._best_matching_step_only = self._bundle.get_setting(
-            "best_matching_step_only"
-        )
+        self._best_matching_step_only = best_matching_step_only
 
         # sg data retriever is used to download thumbnails and perform PTR queries in the background
         self._sg_data_retriever = ShotgunDataRetriever(bg_task_manager=bg_task_manager)
@@ -192,7 +200,7 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
     def best_matching_step_only(self):
         """
         Whether only the published files of the best matching upstream step of each
-        entity are checked.
+        entity are shown.
         """
         return self._best_matching_step_only
 
