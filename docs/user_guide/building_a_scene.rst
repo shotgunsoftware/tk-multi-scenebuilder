@@ -10,12 +10,14 @@ Production Tracking menu of your content creation software.
 .. image:: ../resources/menu.png
     :alt: The Scene Builder command in the Flow Production Tracking menu of Maya
 
-The Scene Builder lists the files published on the pipeline steps your task
-depends on. Each file shows its thumbnail, the asset or shot it belongs to, its
+The Scene Builder lists the files published on the earlier tasks your work
+depends on, for example the rig tasks of the assets in your shot. Each file shows its thumbnail, the asset or shot it belongs to, its
 task, name, file type and version.
 
 .. image:: ../resources/dialog_overview.png
     :alt: The Scene Builder on a shot Layout task, with files ready to build
+
+.. _scenebuilder-choosing-a-preset:
 
 Choosing a Preset
 -----------------
@@ -46,7 +48,7 @@ Within each group, files are sorted by asset or shot name.
 Showing Only the Best Matching Files
 ------------------------------------
 
-An asset often has work published on several steps, for example a rig and a
+An asset often has work published on several tasks, for example a rig and a
 model. Most of the time you only need one of them. When **Best matching step
 only** is checked, the Scene Builder only shows the most suitable file for
 each asset, for example its rig, or its model when there is no rig yet.
@@ -58,7 +60,7 @@ shown unchecked, so you can choose the ones you also want to build.
     :alt: Best matching step only unchecked, with the extra models listed unchecked
 
 The Scene Builder remembers your choice the next time you open it. The option
-is not available when your task's step does not pull files from other steps.
+is not available when your task does not use the work of other tasks.
 
 Finding Files
 -------------
