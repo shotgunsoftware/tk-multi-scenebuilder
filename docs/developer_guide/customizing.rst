@@ -1,6 +1,25 @@
 Customizing
 ===========
 
+.. _scenebuilder-build-process:
+
+Build Process
+-------------
+
+When the artist clicks **Build**, every checked file is processed, including
+files hidden by the filter field. Files hidden by the **Best matching step
+only** option are always unchecked, so they are not built. The build runs as
+follows:
+
+#. The ``pre_build_action`` hook method is called with the checked files.
+#. The checked **Ready to Build** files are loaded with the Loader action of
+   their Published File Type, and the checked **Out of Date** files are updated
+   to their latest version through the Scene Breakdown.
+#. The ``process_missing_files`` hook method is called with the **Invalid
+   Loaded** files.
+#. The ``post_build_action`` hook method is called with the checked files, and
+   the built files move to the **Loaded** group.
+
 .. _scenebuilder-actions-hook:
 
 Actions Hook
