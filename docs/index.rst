@@ -2,7 +2,7 @@ Flow Production Tracking Scene Builder, |release|
 #################################################
 
 The Scene Builder helps artists build their scene from the work published on
-earlier pipeline steps. Open it from your content creation software, pick a
+earlier tasks. Open it from your content creation software, pick a
 preset, check the files you want and click **Build**: the Scene Builder loads
 the latest version of each file and updates the ones that are out of date.
 

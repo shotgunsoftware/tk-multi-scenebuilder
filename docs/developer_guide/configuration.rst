@@ -32,6 +32,12 @@ position of their step in the ``step_dependencies`` list, then by name.
 Presets
 -------
 
+A preset is a named set of rules that tells the Scene Builder which published
+files to list and how to load them, for example the latest rigs of the assets
+in the shot. Artists pick a preset from the list at the top of the window, see
+:ref:`scenebuilder-choosing-a-preset`. Use several presets to offer different
+ways to build a scene from the same task.
+
 A preset has a ``name``, shown in the preset selector of the dialog, and a list
 of ``actions``. The first preset is selected when the dialog opens. Each action
 has:

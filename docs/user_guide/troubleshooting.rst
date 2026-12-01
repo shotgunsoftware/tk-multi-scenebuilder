@@ -12,7 +12,7 @@ The List Is Empty
 -----------------
 
 - **Check your task.** The files listed depend on the task you are working on.
-  Some presets need a task, and steps that do not pull files from other steps
+  Some presets need a task, and tasks that do not use the work of other tasks
   show nothing.
 - **Check the assets of your shot.** To list the work of the assets in your
   shot, the assets must be added to the shot's **Assets** field in Flow
@@ -29,8 +29,8 @@ The List Is Empty
 Best Matching Step Only Is Not Available
 ----------------------------------------
 
-The option is disabled when the step of your task does not pull files from
-other steps. Contact your pipeline team if you expect it to.
+The option is disabled when your task does not use the work of other tasks.
+Contact your pipeline team if you expect it to.
 
 Built Files Stay in Ready to Build
 ----------------------------------
