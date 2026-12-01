@@ -1,18 +1,31 @@
 Configuration
 =============
 
-The Scene Builder is configured per engine and environment, usually in an asset
-step and a shot step environment. It must be configured alongside
-tk-multi-loader2 and tk-multi-breakdown2 in the same environment.
-
 The app has the following settings:
 
 - ``presets``: the presets the artist can choose from. See
   :ref:`scenebuilder-presets`.
 - ``step_dependencies``: the upstream pipeline steps of each pipeline step. See
   :ref:`scenebuilder-step-dependencies`.
-- ``actions_hook``: the hook called before and after a build. See
+- ``actions_hook``: the hook called during the build. See
   :ref:`scenebuilder-actions-hook`.
+
+How Files Are Found
+-------------------
+
+When the dialog opens or the artist selects another preset:
+
+#. The Scene Breakdown scans the current scene for loaded published files.
+#. Each action of the preset queries Flow Production Tracking for the published
+   files matching its filters and its Published File Types.
+#. Only the latest version of each published file is kept, per task, Published
+   File Type and name.
+#. Each file is compared with the scene and grouped by status: **Loaded**,
+   **Out of Date** or **Ready to Build**. Loaded published files that are not
+   among the results are listed as **Invalid Loaded**.
+
+Within each status group, files are sorted by entity name, then by the
+position of their step in the ``step_dependencies`` list, then by name.
 
 .. _scenebuilder-presets:
 
@@ -136,21 +149,19 @@ by the **Best matching step only** option, and to sort the files of an entity.
 Best Matching Step Only
 -----------------------
 
-When an entity has files published on several upstream steps, for example an
-asset with both a Rig and a Model, building all of them is rarely what the
-artist wants. With the **Best matching step only** check box enabled, the
-Scene Builder only shows, for each entity, the files of the first step of the
+When the **Best matching step only** check box is enabled, the Scene Builder
+only shows, for each entity, the files of the first step of the
 ``step_dependencies`` list that has published files. With the default
 ``Layout: [Rig, Texture, Model]``, a Layout task shows the Rig of an asset when
 there is one, otherwise its Texture, otherwise its Model.
 
 The files of the other steps are hidden and unchecked, so they are not built.
-When the artist turns the check box off, they are shown again but stay
-unchecked, so it is up to the artist to check the ones to build.
+When the check box is turned off, they are shown again but stay unchecked.
 
-The check box is enabled by default, and its state is saved in the artist's user
-settings, so the dialog opens the way the artist last left it. The check box is
-disabled when the current step has no ``step_dependencies`` entry.
+The check box is enabled by default. Its state is saved in the user settings of
+the artist for the app instance, so it is remembered separately for each
+project, environment and engine. The check box is disabled when the current
+step has no ``step_dependencies`` entry.
 
 .. note:: Only files that are not loaded yet are affected. Files that are
     already loaded, out of date or no longer expected are always shown. Files
