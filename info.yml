@@ -18,16 +18,6 @@ configuration:
         description: "Hook allowing the user to run some pre and/or post build actions."
         default_value: "{self}/extra_build_actions.py"
 
-    best_matching_step_only:
-        type: bool
-        description: "Default state of the 'Best matching step only' check box. When
-                      enabled, only the published files of the best matching upstream
-                      step of each entity are shown, as defined by the order of the
-                      'step_dependencies' list. The published files of the other
-                      upstream steps are hidden, and shown unchecked when disabled.
-                      Users can toggle this in the UI."
-        default_value: True
-
     presets:
         type: list
         description: "A list of presets a user can choose when building his scene."

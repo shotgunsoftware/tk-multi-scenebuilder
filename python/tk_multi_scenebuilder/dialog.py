@@ -22,12 +22,18 @@ task_manager = sgtk.platform.import_framework(
 )
 BackgroundTaskManager = task_manager.BackgroundTaskManager
 
+settings = sgtk.platform.import_framework("tk-framework-shotgunutils", "settings")
+
 shotgun_globals = sgtk.platform.import_framework(
     "tk-framework-shotgunutils", "shotgun_globals"
 )
 
 
 class AppDialog(QtGui.QWidget):
+
+    # settings keys
+    BEST_MATCHING_STEP_ONLY = "best_matching_step_only"
+
     def __init__(self, parent=None):
         """
         Class constructor.
@@ -77,12 +83,23 @@ class AppDialog(QtGui.QWidget):
         preset_names = [p["name"] for p in presets]
         self._ui.presets.addItems(preset_names)
 
+        # create a settings manager where we can pull and push prefs later
+        self._settings_manager = settings.UserSettings(self._bundle)
+        # Stored unpickled; QSettings may return booleans as strings.
+        best_matching_step_only = self._settings_manager.retrieve(
+            self.BEST_MATCHING_STEP_ONLY,
+            True,
+            self._settings_manager.SCOPE_INSTANCE,
+            is_setting_pickled=False,
+        ) in (True, "true")
+
         # finally, create the model used to retrieve the files, and connect it to the view using a custom delegate
         self._model = FileModel(
             self,
             bg_task_manager=self._bg_task_manager,
             loader_app=loader_app,
             breakdown_manager=self._breakdown_manager,
+            best_matching_step_only=best_matching_step_only,
         )
         self._proxy_model = FileProxyModel(self)
         self._proxy_model.setSourceModel(self._model)
@@ -233,6 +250,12 @@ class AppDialog(QtGui.QWidget):
 
         :param checked: True if the check box is checked, False otherwise
         """
+        self._settings_manager.store(
+            self.BEST_MATCHING_STEP_ONLY,
+            checked,
+            self._settings_manager.SCOPE_INSTANCE,
+            pickle_setting=False,
+        )
         self._model.set_best_matching_step_only(checked)
         self._proxy_model.invalidate()
         self._ui.view.expandAll()
