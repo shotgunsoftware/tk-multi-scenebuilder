@@ -73,6 +73,7 @@ class AppDialog(QtGui.QWidget):
         self._ui = Ui_Dialog()
         self._ui.setupUi(self)
         self._banner = Banner(self)
+        self._building = False
 
         # create a single instance of the task manager that manages all
         # asynchronous work/tasks
@@ -208,6 +209,7 @@ class AppDialog(QtGui.QWidget):
 
         count = len(items_to_process)
         files = "%d file%s" % (count, "" if count == 1 else "s")
+        self._building = True
         self._ui.build_button.setEnabled(False)
         self._banner.show_banner("<center>Building <b>%s</b>...</center>" % files)
         # the build blocks the event loop, so the banner is painted right away
@@ -229,6 +231,8 @@ class AppDialog(QtGui.QWidget):
         else:
             QtGui.QApplication.restoreOverrideCursor()
             self._banner.show_banner("<center>Built <b>%s</b></center>" % files)
+        finally:
+            self._building = False
         self._banner.hide_banner()
         self._update_selection_label()
 
@@ -341,4 +345,8 @@ class AppDialog(QtGui.QWidget):
         self._ui.selection_label.setText(
             "%d of %d file%s selected" % (checked, total, "" if total == 1 else "s")
         )
-        self._ui.build_button.setEnabled(checked > 0 or self._model.has_invalid_files())
+        # model signals call this method during a build, and the build hooks may
+        # process Qt events, so Build must stay disabled until the build is done
+        self._ui.build_button.setEnabled(
+            not self._building and (checked > 0 or self._model.has_invalid_files())
+        )
