@@ -27,6 +27,12 @@ pipeline team, for example one to reference the work of the assets in your
 shot, and one for the earlier tasks of the same shot. Choosing another preset
 refreshes the list of files.
 
+.. note:: The Scene Builder cannot tell which files were imported into your
+    scene. When you open it again, files you imported with an Import preset are
+    shown under **Ready to Build** again, and building them imports another copy.
+    To avoid duplicates, use a Reference preset, or uncheck the files you already
+    imported before you click **Build**.
+
 Understanding the File Groups
 -----------------------------
 
