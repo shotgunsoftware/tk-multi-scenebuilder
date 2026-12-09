@@ -9,6 +9,7 @@
 # not expressly granted therein are reserved by Shotgun Software Inc.
 
 import html
+import os
 
 import sgtk
 from sgtk.platform.qt import QtCore, QtGui
@@ -182,6 +183,9 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
         self._loader_app = loader_app
         self._breakdown_manager = breakdown_manager
         self._best_matching_step_only = best_matching_step_only
+        self._no_thumbnail_icon = QtGui.QIcon(
+            os.path.join(self._bundle.disk_location, "resources", "no_thumbnail.png")
+        )
 
         # sg data retriever is used to download thumbnails and perform PTR queries in the background
         self._sg_data_retriever = ShotgunDataRetriever(bg_task_manager=bg_task_manager)
@@ -333,6 +337,7 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
                 else:
                     # No publish item exists, create the FileItem with the latest version of the published file
                     publish_item = FileModel.FileItem(publish)
+                    publish_item.setIcon(self._no_thumbnail_icon)
                     publish_item.setData(QtCore.Qt.Checked, QtCore.Qt.CheckStateRole)
                     publish_item.setData(action_name, self.ACTION_ROLE)
                     self.set_status(publish_item, publish)
@@ -361,13 +366,17 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
                 if not publish_item:
 
                     publish_item = FileModel.FileItem(obj.sg_data)
+                    publish_item.setIcon(self._no_thumbnail_icon)
                     publish_item.setData(QtCore.Qt.Checked, QtCore.Qt.CheckStateRole)
                     publish_item.setData(self.STATUS_INVALID, self.STATUS_ROLE)
                     self._set_parent(publish_item)
 
                     # get the thumbnail
                     thumbnail_id = self._sg_data_retriever.request_thumbnail(
-                        publish["image"], publish["type"], publish["id"], "image"
+                        obj.sg_data.get("image"),
+                        obj.sg_data["type"],
+                        obj.sg_data["id"],
+                        "image",
                     )
                     self._pending_requests[thumbnail_id] = publish_item
 
