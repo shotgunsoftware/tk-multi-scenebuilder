@@ -298,9 +298,11 @@ class AppDialog(QtGui.QWidget):
     def _update_selection_label(self):
         """
         Show how many files are checked, and therefore built, out of the files the
-        user can check.
+        user can check. The Build button is disabled when there is nothing to
+        build or to process.
         """
         checked, total = self._model.get_check_counts()
         self._ui.selection_label.setText(
             "%d of %d file%s selected" % (checked, total, "" if total == 1 else "s")
         )
+        self._ui.build_button.setEnabled(checked > 0 or self._model.has_invalid_files())

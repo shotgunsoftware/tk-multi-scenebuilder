@@ -81,6 +81,7 @@ Building Your Scene
 
 Click **Build** to load the checked **Ready to Build** files and update the
 checked **Out of Date** files. The files then move to the **Loaded** group.
+**Build** is not available when there is nothing to build.
 
 .. image:: ../resources/statuses.png
     :alt: A file out of date and a file loaded, after building

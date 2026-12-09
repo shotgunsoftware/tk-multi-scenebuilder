@@ -424,6 +424,13 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
                 checked += 1
         return checked, total
 
+    def has_invalid_files(self):
+        """
+        :return: True if the model has Invalid Loaded file items, which are passed
+            to the ``process_missing_files`` hook method at build time
+        """
+        return self.STATUS_INVALID in self._parent_items
+
     def set_best_matching_step_only(self, enabled):
         """
         Show only the published files of the best matching upstream step of each
