@@ -477,8 +477,7 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
 
             if parent_status == status:
                 return
-            parent_item.takeChild(row)
-            parent_item.removeRow(row)
+            parent_item.takeRow(row)
 
             # if the parent doesn't have children anymore, remove it
             if not parent_item.hasChildren():
@@ -516,7 +515,10 @@ class FileModel(QtGui.QStandardItemModel, ViewItemRolesMixin):
         for row in range(root_item.rowCount()):
             group_item = root_item.child(row)
             for sub_row in range(group_item.rowCount()):
-                items.append(group_item.child(sub_row))
+                item = group_item.child(sub_row)
+                # Qt can emit signals while an item is being moved, with its row empty
+                if item is not None:
+                    items.append(item)
         return items
 
     def _is_publish_already_loaded(self, publish_id):
