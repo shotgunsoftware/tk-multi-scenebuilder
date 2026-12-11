@@ -27,6 +27,12 @@ pipeline team, for example one to reference the work of the assets in your
 shot, and one for the earlier tasks of the same shot. Choosing another preset
 refreshes the list of files.
 
+.. note:: The Scene Builder cannot tell which files were imported into your
+    scene. When you open it again, files you imported with an Import preset are
+    shown under **Ready to Build** again, and building them imports another copy.
+    To avoid duplicates, use a Reference preset, or uncheck the files you already
+    imported before you click **Build**.
+
 Understanding the File Groups
 -----------------------------
 
@@ -81,6 +87,12 @@ Building Your Scene
 
 Click **Build** to load the checked **Ready to Build** files and update the
 checked **Out of Date** files. The files then move to the **Loaded** group.
+**Build** is not available when there is nothing to build.
+
+While the files are built, a banner at the top of the window shows how many
+files are being built. When the build is done, the banner shows how many files
+were built. If a file cannot be built, an error message tells you why, and the
+list is refreshed to show what is in your scene.
 
 .. image:: ../resources/statuses.png
     :alt: A file out of date and a file loaded, after building

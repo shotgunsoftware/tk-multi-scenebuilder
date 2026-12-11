@@ -11,6 +11,7 @@
 import sgtk
 from sgtk.platform.qt import QtGui, QtCore
 
+from .banner import Banner
 from .ui.dialog import Ui_Dialog
 from .model import FileModel
 from .delegate import create_file_delegate
@@ -71,6 +72,8 @@ class AppDialog(QtGui.QWidget):
         # now load in the UI that was created in the UI designer
         self._ui = Ui_Dialog()
         self._ui.setupUi(self)
+        self._banner = Banner(self)
+        self._building = False
 
         # create a single instance of the task manager that manages all
         # asynchronous work/tasks
@@ -204,7 +207,44 @@ class AppDialog(QtGui.QWidget):
                         }
                     )
 
-        # now, it's time to launch the build process!
+        count = len(items_to_process)
+        files = "%d file%s" % (count, "" if count == 1 else "s")
+        self._building = True
+        self._ui.build_button.setEnabled(False)
+        self._banner.show_banner("<center>Building <b>%s</b>...</center>" % files)
+        # the build blocks the event loop, so the banner is painted right away
+        self._banner.repaint()
+        QtGui.QApplication.setOverrideCursor(QtCore.Qt.WaitCursor)
+        try:
+            self._build(items_to_process, hook_data, items_to_be_deleted)
+        except Exception as e:
+            QtGui.QApplication.restoreOverrideCursor()
+            self._bundle.logger.exception("The build failed.")
+            self._banner.show_banner("<center><b>Build failed</b></center>")
+            QtGui.QMessageBox.critical(
+                self,
+                "Scene Builder",
+                "The build failed:\n\n%s\n\nSee the log for more details." % e,
+            )
+            # some files may have been built before the error, so scan the scene again
+            self._model.load_data(self._ui.presets.currentText())
+        else:
+            QtGui.QApplication.restoreOverrideCursor()
+            self._banner.show_banner("<center>Built <b>%s</b></center>" % files)
+        finally:
+            self._building = False
+        self._banner.hide_banner()
+        self._update_selection_label()
+
+    def _build(self, items_to_process, hook_data, items_to_be_deleted):
+        """
+        Run the build hook methods, and load or update the given file items.
+
+        :param items_to_process: The checked FileItems to load or update
+        :param hook_data: The data of the checked file items, passed to the hook
+        :param items_to_be_deleted: The data of the Invalid Loaded file items, passed
+            to the hook
+        """
         self._bundle.execute_hook_method(
             "actions_hook", "pre_build_action", items=hook_data
         )
@@ -298,9 +338,15 @@ class AppDialog(QtGui.QWidget):
     def _update_selection_label(self):
         """
         Show how many files are checked, and therefore built, out of the files the
-        user can check.
+        user can check. The Build button is disabled when there is nothing to
+        build or to process.
         """
         checked, total = self._model.get_check_counts()
         self._ui.selection_label.setText(
             "%d of %d file%s selected" % (checked, total, "" if total == 1 else "s")
+        )
+        # model signals call this method during a build, and the build hooks may
+        # process Qt events, so Build must stay disabled until the build is done
+        self._ui.build_button.setEnabled(
+            not self._building and (checked > 0 or self._model.has_invalid_files())
         )
