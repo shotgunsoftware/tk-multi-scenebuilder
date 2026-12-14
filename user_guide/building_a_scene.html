@@ -1,0 +1,262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Building a Scene &mdash; tk-multi-scenebuilder v0.2.0 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Troubleshooting" href="troubleshooting.html" />
+    <link rel="prev" title="Flow Production Tracking Scene Builder, v0.2.0" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+    <a href='https://help.autodesk.com/view/SGDEV/ENU/'>
+    
+        <img style='width: 191px;
+                height: 60px;
+                margin: 2px;
+                border-radius: 0px;
+                padding: 0px;'
+            src='../_static/logo@2x.png'/>
+    
+    </a>
+    
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            tk-multi-scenebuilder
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+    
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Building a Scene</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#opening-the-scene-builder">Opening the Scene Builder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choosing-a-preset">Choosing a Preset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#understanding-the-file-groups">Understanding the File Groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#showing-only-the-best-matching-files">Showing Only the Best Matching Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#finding-files">Finding Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#building-your-scene">Building Your Scene</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guide/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guide/configuration.html">Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer_guide/customizing.html">Customizing</a></li>
+</ul>
+
+
+    <a href='genindex.html'>Alphabetic Index</a>
+
+    <div style='margin-top: 50px;
+                margin-left: 10px;
+                margin-right: 10px;
+                padding: 10px;
+                color: #b3b3b3;
+                font-size: 70%;
+                border-radius: 3px;
+                background-color: #444;
+                line-height: 18px;
+                '>
+    <style>
+        a.custom_post_menu { display: inline;
+                             padding: 0px;
+                             text-decoration: underline; }
+    </style>
+
+    <b>tk-multi-scenebuilder</b> v0.2.0.<br>
+    
+        This documentation is part of the Flow Production Tracking.
+    
+    For more information, please visit
+    <a class=custom_post_menu href='https://help.autodesk.com/view/SGDEV/ENU/'>The Flow Production Tracking developer portal.</a>.
+    The code associated with this documentation can be found
+    <a class=custom_post_menu href='https://github.com/shotgunsoftware/tk-multi-scenebuilder'>here</a>.
+
+    </div>
+    <style>
+        p.privacy_links { margin: 4px 0px;}
+    </style>
+    <p class="privacy_links"><a data-opt-in-preferences href="javascript:;">Privacy settings</a></p>
+    <p class="privacy_links"><a data-wat-linkname="manage-ccpa-settings-footer-link" href="javascript:;">Do not sell my personal information</a></p>
+    <p class="privacy_links"><a href="https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement">Privacy/Cookies</a></p>
+
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">tk-multi-scenebuilder</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Building a Scene</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="building-a-scene">
+<h1>Building a Scene<a class="headerlink" href="#building-a-scene" title="Permalink to this heading"></a></h1>
+<section id="opening-the-scene-builder">
+<h2>Opening the Scene Builder<a class="headerlink" href="#opening-the-scene-builder" title="Permalink to this heading"></a></h2>
+<p>Open a work file on a task, then choose <strong>Scene Builder…</strong> from the Flow
+Production Tracking menu of your content creation software.</p>
+<img alt="The Scene Builder command in the Flow Production Tracking menu of Maya" src="../_images/menu.png" />
+<p>The Scene Builder lists the files published on the earlier tasks your work
+depends on, for example the rig tasks of the assets in your shot. Each file shows its thumbnail, the asset or shot it belongs to, its
+task, name, file type and version.</p>
+<img alt="The Scene Builder on a shot Layout task, with files ready to build" src="../_images/dialog_overview.png" />
+</section>
+<section id="choosing-a-preset">
+<span id="scenebuilder-choosing-a-preset"></span><h2>Choosing a Preset<a class="headerlink" href="#choosing-a-preset" title="Permalink to this heading"></a></h2>
+<p>The list at the top of the window holds the presets set up by your
+pipeline team, for example one to reference the work of the assets in your
+shot, and one for the earlier tasks of the same shot. Choosing another preset
+refreshes the list of files.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Scene Builder cannot tell which files were imported into your
+scene. When you open it again, files you imported with an Import preset are
+shown under <strong>Ready to Build</strong> again, and building them imports another copy.
+To avoid duplicates, use a Reference preset, or uncheck the files you already
+imported before you click <strong>Build</strong>.</p>
+</div>
+</section>
+<section id="understanding-the-file-groups">
+<h2>Understanding the File Groups<a class="headerlink" href="#understanding-the-file-groups" title="Permalink to this heading"></a></h2>
+<p>Files are grouped by what the Scene Builder found in your scene:</p>
+<ul class="simple">
+<li><p><strong>Ready to Build</strong>: the file is not in your scene yet. It is loaded when you
+build.</p></li>
+<li><p><strong>Out of Date</strong>: an older version of the file is in your scene. It is updated
+to the latest version when you build.</p></li>
+<li><p><strong>Loaded</strong>: the latest version is already in your scene. There is nothing to
+do.</p></li>
+<li><p><strong>Invalid Loaded</strong>: the file is in your scene, but it is no longer part of
+the preset, for example because the asset was removed from your shot. Your
+pipeline team decides what happens to these files when you build. By default,
+nothing happens.</p></li>
+</ul>
+<p>Within each group, files are sorted by asset or shot name.</p>
+</section>
+<section id="showing-only-the-best-matching-files">
+<h2>Showing Only the Best Matching Files<a class="headerlink" href="#showing-only-the-best-matching-files" title="Permalink to this heading"></a></h2>
+<p>An asset often has work published on several tasks, for example a rig and a
+model. Most of the time you only need one of them. When <strong>Best matching step
+only</strong> is checked, the Scene Builder only shows the most suitable file for
+each asset, for example its rig, or its model when there is no rig yet.</p>
+<p>Uncheck <strong>Best matching step only</strong> to see all the files. The extra files are
+shown unchecked, so you can choose the ones you also want to build.</p>
+<img alt="Best matching step only unchecked, with the extra models listed unchecked" src="../_images/best_matching_step_off.png" />
+<p>The Scene Builder remembers your choice the next time you open it. The option
+is not available when your task does not use the work of other tasks.</p>
+</section>
+<section id="finding-files">
+<h2>Finding Files<a class="headerlink" href="#finding-files" title="Permalink to this heading"></a></h2>
+<p>Type in the filter field to only show the files whose asset or shot, task,
+name or file type contains that text. <strong>Check All</strong> and <strong>Uncheck All</strong> only
+change the files currently shown, which makes it easy to select the files of a
+single asset.</p>
+<p>The counter next to <strong>Build</strong> shows how many files will be built, including
+checked files hidden by the filter.</p>
+<img alt="Text typed in the filter field, with the counter next to Build" src="../_images/filter.png" />
+</section>
+<section id="building-your-scene">
+<h2>Building Your Scene<a class="headerlink" href="#building-your-scene" title="Permalink to this heading"></a></h2>
+<p>Click <strong>Build</strong> to load the checked <strong>Ready to Build</strong> files and update the
+checked <strong>Out of Date</strong> files. The files then move to the <strong>Loaded</strong> group.
+<strong>Build</strong> is not available when there is nothing to build.</p>
+<p>While the files are built, a banner at the top of the window shows how many
+files are being built. When the build is done, the banner shows how many files
+were built. If a file cannot be built, an error message tells you why, and the
+list is refreshed to show what is in your scene.</p>
+<img alt="A file out of date and a file loaded, after building" src="../_images/statuses.png" />
+<p>If something does not look right, see <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../index.html" class="btn btn-neutral float-left" title="Flow Production Tracking Scene Builder, v0.2.0" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="troubleshooting.html" class="btn btn-neutral float-right" title="Troubleshooting" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Autodesk.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+ 
+
+  <script type="text/javascript">
+    window.wafCCPAForceShow = true;
+    (function(a,b,c,d){
+      a='https://tags.tiqcdn.com/utag/autodesk/micro-basic/prod/utag.js';
+      b=document;c='script';d=b.createElement(c);d.src=a;d.type='text/java'+c;d.async=true;
+      a=b.getElementsByTagName(c)[0];a.parentNode.insertBefore(d,a);
+    })();
+  </script>
+
+
+</body>
+</html>
